@@ -102,15 +102,13 @@ This page is a dynamic placeholder for all the accounts that get registered in t
   var confirmAction = confirm("Remove profile picture?");
   if (confirmAction) {
     // if User clicked yes; redirect to the route that handles profile picture removal
-    window.location.href = '/remove-profile-pic';
-  } else {
-    // if (else) User clicked no; just redirect back to the user's main page
-    window.location.href = `/users/${<%= user.username %>}`;
+    document.getElementById('removeProfileForm').submit();
   }
 }
   </script>
 </head>
 <body>
+  <form id="removeProfileForm" action="/remove-profile-pic" method="post" hidden></form>
 <header>
   <!-- Displays the greeting message and the user's username -->
   <h1>Welcome to your profile, <%= user.username %>!</h1>

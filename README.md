@@ -116,3 +116,10 @@ If I continue developing this project, the next improvements would likely be:
 **Chanse Syres**
 
 This project reflects part of my software engineering and web development practice, especially around authentication, backend logic, database integration, and building a working full-stack application from scratch.
+
+
+## Account verification and profile images
+
+Use Node.js 20.19 or newer. Configure a deliverable `MAIL_USER` and the existing mail and session settings before starting the application. New accounts and existing accounts without a verification date must confirm the email address on record before creating an authenticated session. Sign in with the existing password to request another code. Codes expire after ten minutes and allow five attempts. Requests within one minute reuse the existing email.
+
+Profile images accept JPEG, PNG or WebP up to 4 MiB and 16 megapixels. The application decodes the image and saves a resized WebP in MongoDB. Keep the previous public upload directories for users whose profiles still reference legacy files. Express reads and converts those files through the image handler. The first `npm test` downloads and caches a MongoDB test binary. The suite uses a temporary loopback database and an in-memory mail transport.
